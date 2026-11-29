@@ -42,7 +42,10 @@ const en = {
   password: "Password",
   confirmPassword: "Confirm password",
   or: "or",
-  footer: "Protected by Aurynix identity · SOC 2 Type II",
+  footer: "An Aurynix project ·",
+  serverWakingTitle: "Starting the server…",
+  serverWakingDetail:
+    "This demo runs on free hosting, so the first request after a quiet spell can take up to a minute.",
 
   signInTitle: "Sign in",
   signInDescription: "Enter your credentials to access your account",
@@ -133,7 +136,10 @@ const ar: AuthMessages = {
   password: "كلمة المرور",
   confirmPassword: "تأكيد كلمة المرور",
   or: "أو",
-  footer: "محمي بنظام هوية Aurynix · SOC 2 Type II",
+  footer: "أحد مشاريع Aurynix ·",
+  serverWakingTitle: "جارٍ تشغيل الخادم…",
+  serverWakingDetail:
+    "يعمل هذا العرض التجريبي على استضافة مجانية، لذا قد يستغرق أول طلب بعد فترة من عدم الاستخدام حتى دقيقة.",
 
   signInTitle: "تسجيل الدخول",
   signInDescription: "أدخل بياناتك للوصول إلى حسابك",

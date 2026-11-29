@@ -39,7 +39,9 @@ The repo has no frontend test runner. Use `npx tsc --noEmit`, `npm run lint` and
 
 ### Environment variable
 
-`NEXT_PUBLIC_API_URL` is the only variable. It must be the backend's full API base: include `/api/v1` and leave off the trailing slash.
+`NEXT_PUBLIC_API_URL` is the only required variable. It must be the backend's full API base: include `/api/v1` and leave off the trailing slash.
+
+`NEXT_PUBLIC_SITE_URL` is optional and defaults to `https://nexus.aurynix.dev`. It's the public address used for the canonical link and the absolute URL of the share image (`src/app/opengraph-image.tsx`).
 
 It's read in `next.config.ts` to build the proxy rewrite, and that rewrite is fixed at build time. **After changing the value you must rebuild or redeploy.** A restart isn't enough.
 
@@ -195,12 +197,19 @@ Google sign-in also depends on these **backend** settings in Render, using the f
 
 | Backend variable | Value |
 |---|---|
-| `FRONTEND_URL` | `https://aurynix-nexus-web.vercel.app` (no trailing slash) |
+| `FRONTEND_URL` | `https://nexus.aurynix.dev` (no trailing slash) |
 | `GOOGLE_SIGNIN_REDIRECT_URI` | `https://aurynix-nexus.onrender.com/api/v1/auth/google/callback` |
 | `GOOGLE_REDIRECT_URI` | `https://aurynix-nexus.onrender.com/api/v1/oauth/google/callback` |
-| `OAUTH_SUCCESS_REDIRECT` | `https://aurynix-nexus-web.vercel.app/app/settings/integrations?oauth=success` |
+| `OAUTH_SUCCESS_REDIRECT` | `https://nexus.aurynix.dev/app/settings/integrations?oauth=success` |
 
 Both redirect URIs must also be listed under **Authorized redirect URIs** in Google Cloud Console. Sign-in and connecting Gmail and Calendar are separate flows, which is why there are two.
+
+### Free-tier cold starts
+
+The backend sleeps after about 15 idle minutes, and the first request after that can take up to a minute. Two things cover it:
+
+- **Warm-up:** the sign-in and sign-up pages send `GET /health` as soon as they open, so the server boots while the visitor types.
+- **Notice:** when a request is slow and this tab hasn't heard from the server for 10 minutes, a "Starting the server…" notice appears until it answers (`src/lib/server-wake.ts`). A slow request to a server that's already awake doesn't trigger it.
 
 ## Troubleshooting
 
