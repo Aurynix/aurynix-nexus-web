@@ -1,4 +1,5 @@
 import { tokenStore } from "@/lib/api/client";
+import { trackServerRequest } from "@/lib/server-wake";
 import { parseSSEChunk } from "./event-parser";
 import type { StreamCallbacks } from "./types";
 import type { ChatRequest } from "@/types/chat";
@@ -35,12 +36,16 @@ export async function streamChat(
   // Start fetch in background (non-blocking)
   (async () => {
     try {
-      const response = await fetch(`${BASE_URL}/chat/stream`, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(request),
-        signal: controller.signal,
-      });
+      // Tracked only until the response starts: the stream itself is long
+      // by design and says nothing about whether the server was asleep.
+      const response = await trackServerRequest(
+        fetch(`${BASE_URL}/chat/stream`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(request),
+          signal: controller.signal,
+        })
+      );
 
       if (!response.ok) {
         let message = "Stream request failed.";

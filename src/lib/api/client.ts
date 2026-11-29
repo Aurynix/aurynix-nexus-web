@@ -1,4 +1,5 @@
 import type { ApiError } from "@/types/api";
+import { trackServerRequest } from "@/lib/server-wake";
 
 // Use the Next.js proxy path so the browser never makes a cross-origin request.
 // next.config.ts rewrites /api/proxy/* → NEXT_PUBLIC_API_URL/*
@@ -55,11 +56,11 @@ async function refreshAccessToken(): Promise<string | null> {
   if (!refreshToken) return null;
 
   try {
-    const response = await fetch(`${BASE_URL}/auth/refresh`, {
+    const response = await trackServerRequest(fetch(`${BASE_URL}/auth/refresh`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ refresh_token: refreshToken }),
-    });
+    }));
 
     if (!response.ok) {
       tokenStore.clear();
@@ -133,10 +134,12 @@ async function request<T>(
     Object.assign(headers, init.headers);
   }
 
-  const response = await fetch(url, {
-    ...init,
-    headers,
-  });
+  const response = await trackServerRequest(
+    fetch(url, {
+      ...init,
+      headers,
+    })
+  );
 
   // 204 No Content
   if (response.status === 204) {
@@ -149,7 +152,9 @@ async function request<T>(
     const newToken = await refreshAccessToken();
     if (newToken) {
       const retryHeaders = { ...headers, Authorization: `Bearer ${newToken}` };
-      const retryResponse = await fetch(url, { ...init, headers: retryHeaders });
+      const retryResponse = await trackServerRequest(
+        fetch(url, { ...init, headers: retryHeaders })
+      );
 
       if (retryResponse.status === 204) return undefined as T;
 

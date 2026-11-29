@@ -11,6 +11,8 @@ import { useAuthLanguage } from "@/lib/i18n/auth-language";
 import { translateError } from "@/lib/i18n/auth-messages";
 import { describeAuthError } from "@/lib/i18n/auth-errors";
 import { AuthPreferences } from "@/components/auth/AuthPreferences";
+import { AuthFooter } from "@/components/auth/AuthFooter";
+import { useWarmUpServer } from "@/lib/server-wake";
 import { Button } from "@/components/ui/button";
 import { GoogleButton } from "@/components/auth/GoogleButton";
 import { AuthDivider } from "@/components/auth/AuthDivider";
@@ -45,6 +47,7 @@ type RegisterFormValues = z.infer<typeof registerSchema>;
 export default function RegisterPage() {
   const { signUp } = useAuth();
   const { language, dir, t } = useAuthLanguage();
+  useWarmUpServer();
   // The failure itself, not its text, so switching language re-translates it.
   const [serverError, setServerError] = useState<unknown>(null);
 
@@ -188,9 +191,7 @@ export default function RegisterPage() {
         </Card>
         </div>
 
-        <p className="mt-5.5 text-center text-xs text-muted-foreground/70">
-          {t.footer}
-        </p>
+        <AuthFooter />
       </div>
     </div>
   );

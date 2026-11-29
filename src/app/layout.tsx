@@ -4,6 +4,7 @@ import "./globals.css";
 import { QueryProvider } from "@/context/QueryProvider";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import { ServerWakeNotice } from "@/components/layout/ServerWakeNotice";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -26,13 +27,32 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   preload: false,
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nexus.aurynix.dev";
+const DESCRIPTION =
+  "An AI business assistant that answers from your own documents, and drafts emails and books meetings in Gmail and Google Calendar — with your approval for every action.";
+
 export const metadata: Metadata = {
+  // Absolute URLs for the share image and canonical link.
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Aurynix Nexus",
     template: "%s — Aurynix Nexus",
   },
-  description:
-    "AI-powered business assistant platform built with LangGraph, RAG, Memory, and Multi-Agent workflows.",
+  description: DESCRIPTION,
+  applicationName: "Aurynix Nexus",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "Aurynix Nexus",
+    title: "Aurynix Nexus",
+    description: DESCRIPTION,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Aurynix Nexus",
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({
@@ -50,6 +70,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <QueryProvider>
             <AuthProvider>{children}</AuthProvider>
+            <ServerWakeNotice />
           </QueryProvider>
         </ThemeProvider>
       </body>
