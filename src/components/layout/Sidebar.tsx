@@ -239,7 +239,7 @@ export function Sidebar({ collapsed = false, onCollapsedChange }: SidebarProps) 
               {/* User row */}
               <div className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-2 mt-1">
                 <Avatar className="h-7.5 w-7.5 flex-shrink-0">
-                  <AvatarFallback className="aury-avatar text-[11px] font-extrabold text-white">
+                  <AvatarFallback className="bg-primary text-primary-foreground text-[11px] font-extrabold">
                     {userInitials}
                   </AvatarFallback>
                 </Avatar>

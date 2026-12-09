@@ -109,7 +109,6 @@ function CallbackShell({
       className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background p-5"
     >
       <AuthPreferences />
-      <div className="aury-glow absolute -top-55 left-1/2 h-140 w-190 -translate-x-1/2" />
       <div className="relative flex animate-aury-fade flex-col items-center text-center">
         <div
           className={

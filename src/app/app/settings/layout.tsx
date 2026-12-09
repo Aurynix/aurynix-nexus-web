@@ -78,7 +78,7 @@ export default function SettingsLayout({
             {children}
 
             {/* Roadmap notice */}
-            <div className="mt-6 flex items-start gap-3.5 rounded-[14px] border border-brand-border bg-[linear-gradient(100deg,var(--brand-soft),transparent)] px-4.5 py-4">
+            <div className="mt-6 flex items-start gap-3.5 rounded-[14px] border border-brand-border bg-card px-4.5 py-4">
               <div className="flex h-6.5 w-6.5 flex-shrink-0 items-center justify-center rounded-[9px] bg-brand-soft text-[13px] text-brand-text">
                 ✦
               </div>

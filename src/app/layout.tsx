@@ -1,31 +1,19 @@
 import type { Metadata } from "next";
-import { Manrope, JetBrains_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Sans_Arabic, Instrument_Sans, JetBrains_Mono, Reem_Kufi } from "next/font/google";
 import "./globals.css";
 import { QueryProvider } from "@/context/QueryProvider";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { ServerWakeNotice } from "@/components/layout/ServerWakeNotice";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
-
-// Manrope has no Arabic letters. Listed after it in --font-sans, so it only
-// draws Arabic text; not preloaded, because most pages never show any.
-const plexArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-arabic",
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
-  preload: false,
-});
+// Brand fonts, self-hosted at build time. The variable names are the ones the brand kit's
+// font stacks read (@aurynix/brand). Only the body font is preloaded.
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], preload: false }); // headings
+const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] }); // body, UI
+const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], preload: false }); // code
+const reem = Reem_Kufi({ variable: "--font-reem", subsets: ["arabic"], weight: ["500", "700"], preload: false }); // Arabic headings
+const plexArabic = IBM_Plex_Sans_Arabic({ variable: "--font-plex-ar", subsets: ["arabic"], weight: ["400", "500", "600", "700"], preload: false }); // Arabic body
+const fonts = [bricolage, instrument, jetbrains, reem, plexArabic].map((font) => font.variable).join(" ");
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nexus.aurynix.dev";
 const DESCRIPTION =
@@ -64,9 +52,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${jetbrainsMono.variable} ${plexArabic.variable} h-full`}
+      className={`${fonts} h-full`}
     >
-      <body suppressHydrationWarning className="h-full bg-background text-foreground antialiased">
+      <body suppressHydrationWarning className="h-full bg-background font-sans text-foreground antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <QueryProvider>
             <AuthProvider>{children}</AuthProvider>

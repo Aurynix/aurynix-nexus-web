@@ -51,7 +51,7 @@ export default function DashboardPage() {
         {/* Welcome section */}
         <section>
           <p className="aury-eyebrow text-brand-text">{greeting}</p>
-          <h1 className="aury-heading-gradient mt-3 text-[38px] leading-[1.1] font-extrabold tracking-[-0.035em]">
+          <h1 className="mt-3 text-foreground text-[38px] leading-[1.1] font-extrabold tracking-[-0.035em]">
             {username || "Welcome back"}
           </h1>
           <p className="mt-3 text-[15.5px] leading-relaxed text-muted-foreground">
@@ -75,8 +75,7 @@ export default function DashboardPage() {
             <div className="aury-surface aury-surface-hover rounded-2xl p-4.5">
               <div className="flex items-center gap-2.5 mb-3.5">
                 <div
-                  className="flex h-7.5 w-7.5 items-center justify-center rounded-[10px] border"
-                  style={{ background: "#8f80ff20", borderColor: "#8f80ff45", color: "#8f80ff" }}
+                  className="flex h-7.5 w-7.5 items-center justify-center rounded-[10px] border border-brand-border bg-brand-soft text-brand-text"
                 >
                   <MessageSquare className="h-3.5 w-3.5" />
                 </div>
@@ -97,8 +96,7 @@ export default function DashboardPage() {
             <div className="aury-surface aury-surface-hover rounded-2xl p-4.5">
               <div className="flex items-center gap-2.5 mb-3.5">
                 <div
-                  className="flex h-7.5 w-7.5 items-center justify-center rounded-[10px] border"
-                  style={{ background: "#5eb8f520", borderColor: "#5eb8f545", color: "#5eb8f5" }}
+                  className="flex h-7.5 w-7.5 items-center justify-center rounded-[10px] border border-brand-border bg-brand-soft text-brand-text"
                 >
                   <FileText className="h-3.5 w-3.5" />
                 </div>
@@ -119,8 +117,7 @@ export default function DashboardPage() {
             <div className="aury-surface aury-surface-hover rounded-2xl p-4.5">
               <div className="flex items-center gap-2.5 mb-3.5">
                 <div
-                  className="flex h-7.5 w-7.5 items-center justify-center rounded-[10px] border"
-                  style={{ background: "#7ad6b420", borderColor: "#7ad6b445", color: "#7ad6b4" }}
+                  className="flex h-7.5 w-7.5 items-center justify-center rounded-[10px] border border-brand-border bg-brand-soft text-brand-text"
                 >
                   <Brain className="h-3.5 w-3.5" />
                 </div>

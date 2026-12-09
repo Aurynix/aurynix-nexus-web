@@ -75,18 +75,17 @@ export default function RegisterPage() {
       className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background p-5"
     >
       <AuthPreferences />
-      <div className="aury-glow absolute -top-55 left-1/2 h-140 w-190 -translate-x-1/2" />
       <div className="relative w-full max-w-[420px] animate-aury-fade">
         {/* Logo */}
         <div className="mb-7 flex flex-col items-center gap-4">
           <div className="aury-mark h-13 w-13 rounded-[15px]" />
-          <h1 className="text-[26px] font-extrabold tracking-[-0.03em] text-foreground">
+          <h1 className="font-display text-[26px] font-extrabold tracking-[-0.03em] text-foreground">
             Aurynix Nexus
           </h1>
         </div>
 
-        <div className="aury-gradient-border rounded-[20px]">
-        <Card className="rounded-[19px] border-0 bg-[image:var(--surface-gradient)] p-2 shadow-none">
+        <div className="rounded-[20px] border">
+        <Card className="rounded-[19px] border-0 bg-card p-2 shadow-none">
           <CardHeader className="space-y-1.5 pb-5">
             <CardTitle className="text-[21px] tracking-[-0.02em]">{t.registerTitle}</CardTitle>
             <CardDescription>
@@ -182,7 +181,7 @@ export default function RegisterPage() {
               {t.haveAccount}{" "}
               <Link
                 href="/login"
-                className="ms-0.5 font-bold text-brand-text hover:brightness-115"
+                className="ms-0.5 font-bold text-brand-text hover:underline"
               >
                 {t.signInLink}
               </Link>
