@@ -98,7 +98,7 @@ export function TimezoneCard() {
               value={selection}
               onChange={(event) => setSelection(event.target.value)}
               aria-label="Timezone"
-              className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {options.map((zone) => (
                 <option key={zone} value={zone}>

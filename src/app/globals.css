@@ -1,43 +1,17 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Aurynix brand kit: colours (light and dark), fonts, base styles and the dark: variant.
+   Change colours in github.com/Aurynix/aurynix-brand, not here. */
+@import "@aurynix/brand/tailwind-shadcn.css";
 
-@theme {
-  --font-sans: var(--font-manrope), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "Cascadia Code", monospace;
+@theme inline {
+  --color-sidebar-muted: var(--sand);
+  --color-sidebar-muted-foreground: var(--muted-foreground);
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-muted: var(--sidebar-muted);
-  --color-sidebar-muted-foreground: var(--sidebar-muted-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-
-  /* Aurynix brand */
-  --color-brand: var(--brand);
-  --color-brand-soft: var(--brand-soft);
-  --color-brand-strong: var(--brand-strong);
-  --color-brand-text: var(--brand-text);
+  /* Brand highlights: readable text, soft tint, hairline border */
+  --color-brand: var(--primary);
+  --color-brand-soft: var(--accent);
+  --color-brand-text: var(--primary);
   --color-brand-border: var(--brand-border);
 
   --animate-aury-fade: auryFade 0.4s ease both;
@@ -51,109 +25,24 @@
     0%, 100% { opacity: 0.45; transform: scale(1); }
     50% { opacity: 0.8; transform: scale(1.06); }
   }
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
 }
 
 :root {
-  --radius: 0.6875rem;
-
-  /* Light mode */
-  --background: #f7f7fa;
-  --foreground: #16161c;
-  --card: #ffffff;
-  --card-foreground: #16161c;
-  --popover: #ffffff;
-  --popover-foreground: #16161c;
-  --primary: #6a58ec;
-  --primary-foreground: #ffffff;
-  --secondary: #eeeef3;
-  --secondary-foreground: #16161c;
-  --muted: #f0f0f5;
-  --muted-foreground: #6b6b7a;
-  --accent: #eceaff;
-  --accent-foreground: #4a3bc4;
-  --destructive: #dc2626;
-  --destructive-foreground: #fafafa;
-  --border: #e3e3ea;
-  --input: #e3e3ea;
-  --ring: #8b7bff;
-
-  /* Aurynix brand */
-  --brand: #6a58ec;
-  --brand-soft: rgba(125, 108, 245, 0.1);
-  --brand-strong: #5f4fd6;
-  --brand-text: #5a48d8;
-  --brand-border: rgba(106, 88, 236, 0.28);
-  --brand-gradient: linear-gradient(180deg, #8b7bff, #6a58ec);
-  --brand-mark: linear-gradient(150deg, #8f80ff, #5f4fd6);
-  --surface-gradient: linear-gradient(180deg, #ffffff, #fbfbfe);
-  --brand-shadow: 0 12px 26px -14px rgba(106, 88, 236, 0.7);
-
-  /* Sidebar */
-  --sidebar: #f1f1f6;
-  --sidebar-foreground: #16161c;
-  --sidebar-border: #e3e3ea;
-  --sidebar-muted: #eaeaf1;
-  --sidebar-muted-foreground: #6b6b7a;
-  --sidebar-accent: rgba(125, 108, 245, 0.12);
-  --sidebar-accent-foreground: #4a3bc4;
+  --brand-border: color-mix(in srgb, var(--primary) 30%, transparent);
 }
 
-.dark {
-  --background: #08080a;
-  --foreground: #f2f2f5;
-  --card: #111116;
-  --card-foreground: #f2f2f5;
-  --popover: #15151b;
-  --popover-foreground: #f2f2f5;
-  --primary: #7d6cf5;
-  --primary-foreground: #ffffff;
-  --secondary: #1a1a21;
-  --secondary-foreground: #f2f2f5;
-  --muted: #16161c;
-  --muted-foreground: #8b8b96;
-  --accent: rgba(125, 108, 245, 0.14);
-  --accent-foreground: #cfc7ff;
-  --destructive: #f26d6d;
-  --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.1);
-  --ring: rgba(125, 108, 245, 0.55);
+/* In the base layer, so border and text utilities (border-ring, border-destructive) win. */
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: var(--ring);
+  }
 
-  /* Aurynix brand */
-  --brand: #7d6cf5;
-  --brand-soft: rgba(125, 108, 245, 0.13);
-  --brand-strong: #5f4fd6;
-  --brand-text: #9a8bff;
-  --brand-border: rgba(148, 133, 255, 0.28);
-  --brand-gradient: linear-gradient(180deg, #8b7bff, #6a58ec);
-  --brand-mark: linear-gradient(150deg, #8f80ff, #5f4fd6);
-  --surface-gradient: linear-gradient(180deg, #131318, #101014);
-  --brand-shadow: 0 12px 26px -12px rgba(125, 108, 245, 0.9);
-
-  /* Sidebar */
-  --sidebar: #0c0c10;
-  --sidebar-foreground: #f2f2f5;
-  --sidebar-border: rgba(255, 255, 255, 0.06);
-  --sidebar-muted: #101015;
-  --sidebar-muted-foreground: #8b8b96;
-  --sidebar-accent: rgba(125, 108, 245, 0.15);
-  --sidebar-accent-foreground: #cfc7ff;
-}
-
-* {
-  border-color: var(--border);
-  outline-color: var(--ring);
-}
-
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-feature-settings: "rlig" 1, "calt" 1;
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
 }
 
 /* Scrollbar styling */
@@ -300,129 +189,71 @@ body {
   letter-spacing: -0.005em;
 }
 
-/* Brand mark: the rounded gradient square with a white chip inside */
-.aury-mark {
-  background: var(--brand-mark);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 10px 30px -12px rgba(125, 108, 245, 0.65);
-}
+/* In the components layer, so utilities win: a delete button keeps its own colour. */
+@layer components {
+  /* Brand mark: the Tatreez monogram */
+  .aury-mark {
+    background: url("/logo.svg") center / cover no-repeat;
+  }
 
-.aury-mark::after {
-  content: "";
-  display: block;
-  width: 46%;
-  height: 41.4%;
-  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='6%207%2020%2018'%3E%3Cpath%20fill='%23fff'%20fill-rule='evenodd'%20d='M16%207%20L26%2025%20H6%20Z%20M16%2013.6%20L18.4%2019.4%20H13.6%20Z%20M12.4%2022.9%20H19.6%20L21.2%2025%20H10.8%20Z'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-}
+  /* Primary action */
+  .aury-btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border: none;
+    transition: background 0.16s ease, transform 0.16s ease;
+  }
 
-/* Gradient avatar / chip without the inner white square */
-.aury-avatar {
-  background: var(--brand-mark);
-  color: #fff;
-}
+  .aury-btn-primary:hover {
+    background: color-mix(in srgb, var(--primary) 88%, black);
+  }
 
-/* Primary action: vertical purple gradient with a soft cast shadow */
-.aury-btn-primary {
-  background: var(--brand-gradient);
-  color: #fff;
-  border: none;
-  box-shadow: var(--brand-shadow);
-  transition: filter 0.16s ease, transform 0.16s ease;
-}
+  .aury-btn-primary:active {
+    transform: scale(0.985);
+  }
 
-.aury-btn-primary:hover {
-  filter: brightness(1.1);
-}
+  /* Secondary action: tinted brand chip */
+  .aury-btn-soft {
+    background: var(--accent);
+    border: 1px solid var(--brand-border);
+    color: var(--accent-foreground);
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
 
-.aury-btn-primary:active {
-  transform: scale(0.985);
-}
+  .aury-btn-soft:hover {
+    background: color-mix(in srgb, var(--primary) 18%, var(--background));
+    border-color: var(--primary);
+  }
 
-/* Secondary action: tinted brand chip */
-.aury-btn-soft {
-  background: var(--brand-soft);
-  border: 1px solid var(--brand-border);
-  color: var(--brand-text);
-  transition: background 0.16s ease, border-color 0.16s ease;
-}
+  /* Raised surface */
+  .aury-surface {
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
 
-.aury-btn-soft:hover {
-  background: color-mix(in srgb, var(--brand) 22%, transparent);
-  border-color: color-mix(in srgb, var(--brand) 50%, transparent);
-}
+  .aury-surface-hover {
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
 
-/* Raised surface: subtle top-lit gradient panel */
-.aury-surface {
-  background: var(--surface-gradient);
-  border: 1px solid var(--border);
-  box-shadow: 0 14px 30px -22px rgba(0, 0, 0, 0.95);
-}
+  .aury-surface-hover:hover {
+    border-color: var(--brand-border);
+    transform: translateY(-2px);
+  }
 
-.aury-surface-hover {
-  transition: border-color 0.18s ease, transform 0.18s ease;
-}
+  /* Small uppercase section label */
+  .aury-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--muted-foreground);
+  }
 
-.aury-surface-hover:hover {
-  border-color: color-mix(in srgb, var(--brand) 35%, transparent);
-  transform: translateY(-2px);
-}
-
-/* Gradient hairline border, used on the auth card */
-.aury-gradient-border {
-  padding: 1px;
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--brand) 45%, transparent),
-    var(--border) 38%,
-    var(--border)
-  );
-  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.55),
-    0 0 60px -30px color-mix(in srgb, var(--brand) 50%, transparent);
-}
-
-/* Ambient glow behind hero content */
-.aury-glow {
-  background: radial-gradient(
-    ellipse at center,
-    color-mix(in srgb, var(--brand) 20%, transparent),
-    transparent 65%
-  );
-  pointer-events: none;
-}
-
-/* Heading that fades from foreground into brand */
-.aury-heading-gradient {
-  background: linear-gradient(
-    100deg,
-    var(--foreground) 30%,
-    color-mix(in srgb, var(--brand) 70%, var(--foreground))
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Small uppercase section label */
-.aury-eyebrow {
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--muted-foreground);
-}
-
-/* Dashed placeholder panel with a brand wash from the top */
-.aury-empty-panel {
-  border: 1px dashed var(--input);
-  background: radial-gradient(
-      ellipse at 50% 0%,
-      color-mix(in srgb, var(--brand) 9%, transparent),
-      transparent 70%
-    ),
-    var(--card);
+  /* Dashed placeholder panel */
+  .aury-empty-panel {
+    border: 1px dashed var(--input);
+    background: var(--card);
+  }
 }
 
 /* Tailwind v4's preflight resets buttons to `cursor: default`. Restore the
